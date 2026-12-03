@@ -312,6 +312,16 @@ export function validateState(raw) {
   return result;
 }
 
+/** Correct one catalog attribution while preserving every other stored field. */
+export function correctLegacyAlgebraAuthor(rawState) {
+  const state = structuredClone(rawState);
+  const material = state.materials.find(item => item.id === 'newbook0'
+    && item.title === 'Um Curso de Álgebra Linear' && item.author === 'Elon Lages Lima');
+  if (!material) return {state, changed: false};
+  material.author = 'Flávio Ulhoa Coelho; Mary Lilian Lourenço';
+  return {state, changed: true};
+}
+
 /**
  * Add a versioned curriculum once, without replacing the learner's existing data.
  * The marker survives backups, so later edits and deletions remain intentional.

@@ -16,18 +16,18 @@ const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 async function startApp(saved,hash='') {
  const elements=Object.fromEntries(['#app','#modal','#import-file','#toast'].map(key=>[key,{innerHTML:'',addEventListener(event,handler){if(event==='change')this.onChange=handler;},showModal(){this.open=true;},close(){this.open=false;},classList:{add(){},remove(){}}}]));
  const handlers={},location={hash,origin:'https://fobos123deimos.github.io',pathname:'/orbita-fisica/',search:''};
- let stored=JSON.stringify(saved);
+ let stored=JSON.stringify(saved),storageWrites=0;
  const env={...model,renderQuizBody,renderQuizFeedback,gradeQuiz,renderUnifiedTrail,findOriginalMaterial,originalMaterialAction,renderOriginalMaterial,
   FormData:class {constructor(form){this.form=form;} *[Symbol.iterator](){}},
   fetch:async url=>({json:async()=>json(url.replace(/^\.\//,'').split('.')[0])}),
-  localStorage:{getItem:()=>stored,setItem:(_key,value)=>{stored=value;}},
+  localStorage:{getItem:()=>stored,setItem:(_key,value)=>{stored=value;storageWrites++;}},
   document:{activeElement:null,querySelector:selector=>elements[selector]||null,querySelectorAll:()=>[],getElementById:()=>null,addEventListener:(event,handler)=>{handlers[event]=handler;}},
   location,history:{replaceState:(_state,_title,url)=>{location.hash=url.includes('#')?url.slice(url.indexOf('#')):'';}},
   window:{scrollTo(){},addEventListener(){}},
  };
  const boot=new AsyncFunction('env',`const {${Object.keys(env).join(',')}}=env;\n${app}\nreturn {state,materialCard,library,studyMaterial,routeTrail};`);
  const api=await boot(env);
- return {...api,elements,handlers,location,stored:()=>JSON.parse(stored)};
+ return {...api,elements,handlers,location,stored:()=>JSON.parse(stored),storageWrites:()=>storageWrites};
 }
 
 test('library and practice open original content after its task was deleted or relinked',async()=>{
@@ -99,4 +99,27 @@ test('new books arrive once in existing browsers and imported backups without ch
  app.handlers.submit({target:form,preventDefault(){}});
  for(const material of pack.materials)assert(app.stored().materials.some(item=>item.id===material.id));
  for(const key of ['tasks','settings','sessions','notes','deadlines'])assert.deepEqual(app.stored()[key],imported[key]);
+});
+
+
+test('legacy algebra authors are corrected on boot and import without overwriting personal edits',async()=>{
+ const saved=upgraded(),book=saved.materials.find(item=>item.id==='newbook0');
+ book.author='Elon Lages Lima';book.notes='Minhas notas preservadas';book.status='Em uso';book.url='https://example.org/personal-book';
+ const expected=structuredClone(saved);expected.materials.find(item=>item.id==='newbook0').author='Flávio Ulhoa Coelho; Mary Lilian Lourenço';
+ const app=await startApp(saved);
+ assert.deepEqual(app.state,expected);assert.deepEqual(app.stored(),expected);assert.equal(app.storageWrites(),1);
+ const again=await startApp(app.stored());assert.equal(again.storageWrites(),0);assert.deepEqual(again.state,expected);
+ const imported=structuredClone(saved);imported.notes='Importação antiga';
+ await app.elements['#import-file'].onChange({target:{files:[{size:1000,text:async()=>JSON.stringify(imported)}],value:'backup.json'}});
+ assert.match(app.elements['#modal'].innerHTML,/Revisar importação/);
+ app.handlers.submit({target:{id:'modal-form',dataset:{kind:'import'}},preventDefault(){}});
+ const expectedImport=structuredClone(imported);expectedImport.materials.find(item=>item.id==='newbook0').author='Flávio Ulhoa Coelho; Mary Lilian Lourenço';
+ assert.deepEqual(app.stored(),expectedImport);
+ for(const change of [{author:'Autor editado por mim'},{title:'Meu livro de Álgebra Linear'}]) {
+  const custom=structuredClone(saved);Object.assign(custom.materials.find(item=>item.id==='newbook0'),change);
+  const preserved=await startApp(custom);assert.deepEqual(preserved.state,custom);assert.equal(preserved.storageWrites(),0);
+  await preserved.elements['#import-file'].onChange({target:{files:[{size:1000,text:async()=>JSON.stringify(custom)}],value:'custom.json'}});
+  preserved.handlers.submit({target:{id:'modal-form',dataset:{kind:'import'}},preventDefault(){}});
+  assert.deepEqual(preserved.stored(),custom);
+ }
 });

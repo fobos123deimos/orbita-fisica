@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summary, topicStats, plan, validateState, recommendedOrder, applyContentPack} from '../dist/model.js';
+import {summary, topicStats, plan, validateState, recommendedOrder, applyContentPack, correctLegacyAlgebraAuthor} from '../dist/model.js';
 
 const state = () => ({version: 1, settings: {status: 'standby', startDate: '2027-01-04', scenario: '2027.2', name: 'Matheus', scenarios: {
   '2027.2': {target: '2027-06-27', hours: 16, goalHours: 400},
@@ -200,4 +200,24 @@ test('invalid curriculum additions are rejected atomically', () => {
   const duplicate = contentPack(); duplicate.tasks.push({...duplicate.tasks[0]});
   assert.throws(() => applyContentPack(input, duplicate), /duplicado/);
   assert.deepEqual(input, snapshot);
+});
+
+
+test('catalog attribution correction changes only the exact legacy record and preserves personal variants', () => {
+  const legacy = state();
+  legacy.materials = [{id: 'newbook0', title: 'Um Curso de Álgebra Linear', author: 'Elon Lages Lima', type: 'Livro físico', topic: 'Minha categoria', url: 'https://example.org/my-book', answerUrl: '', status: 'Em uso', notes: 'Minhas páginas e anotações'}];
+  const before = structuredClone(legacy), expected = structuredClone(legacy);
+  expected.materials[0].author = 'Flávio Ulhoa Coelho; Mary Lilian Lourenço';
+  const result = correctLegacyAlgebraAuthor(legacy);
+  assert.equal(result.changed, true);
+  assert.deepEqual(result.state, expected);
+  assert.deepEqual(legacy, before);
+  assert.deepEqual(correctLegacyAlgebraAuthor(result.state), {state: expected, changed: false});
+  for (const change of [{author: 'Autor definido por mim'}, {title: 'Meu curso de Álgebra Linear'}, {id: 'meu-livro'}]) {
+    const personal = structuredClone(before);
+    Object.assign(personal.materials[0], change);
+    assert.deepEqual(correctLegacyAlgebraAuthor(personal), {state: personal, changed: false});
+  }
+  const deleted = structuredClone(before);deleted.materials = [];
+  assert.deepEqual(correctLegacyAlgebraAuthor(deleted), {state: deleted, changed: false});
 });
