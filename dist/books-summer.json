@@ -1,0 +1,74 @@
+{
+  "id": "books-summer-20261203",
+  "title": "Livros adquiridos e preparação para a Escola de Verão UFC 2027",
+  "verifiedAt": "2026-12-03",
+  "tasks": [],
+  "materials": [
+    {
+      "id": "book-monteiro-dinamicos-4",
+      "title": "Sistemas Dinâmicos — 4ª edição revista e ampliada",
+      "type": "Livro físico",
+      "topic": "Sistemas dinâmicos e EDO",
+      "author": "Luiz Henrique Alves Monteiro",
+      "url": "https://lfeditorial.com.br/wp-content/uploads/2023/07/9788578615970_reduced.pdf",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Posse e 4ª edição confirmadas pela foto. Livraria da Física, 2019. ISBN 9788578615970. Link: prévia oficial, não livro completo.\nPrioridade para EDO: §§3.1–3.9 (p. 62 em diante), com espaço de estados §3.4 (p. 67), estabilidade §3.7 (p. 72) e existência/unicidade §3.8 (p. 76). Depois §§4.1–4.4 (p. 87), autovalores §4.2.2 (p. 102), retratos de fase §4.2.3 (p. 104), dimensão n §4.3 (p. 113) e exponencial de matriz §4.4 (p. 120).\nDinâmica não linear: §§6.1–6.4 (p. 194), Lyapunov §6.7 (p. 240) e ciclos-limite §7.9 (p. 277). Ponte para Simplética: §12.1 Lagrange (p. 577) e §12.2 Hamilton (p. 581).\nPáginas impressas do sumário da 4ª edição. É a base aplicada; o prefácio não propõe demonstrações rigorosas. Completar a teoria e os tópicos da ementa de EDO com as notas do curso."
+    },
+    {
+      "id": "book-wreszinski-mecanica",
+      "title": "Mecânica Clássica Moderna",
+      "type": "Livro físico",
+      "topic": "Mecânica clássica",
+      "author": "Walter F. Wreszinski",
+      "url": "https://www.edusp.com.br/wp-content/uploads/2018/03/9788531403699.pdf",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Posse confirmada pela foto; edição do exemplar ainda não identificada. Edusp. Link: sumário oficial.\nDepois de revisar álgebra linear e EDO: capítulo 1, Mecânica Hamiltoniana (p. 13 no sumário da Edusp); §1.1 estabilidade (p. 19), §1.2 transformações simpléticas e invariantes integrais (p. 30), §1.3 estabilidade hamiltoniana (p. 41). Apêndice A, formas diferenciais (p. 231), para consulta posterior.\nLeitura orientada à Álgebra Linear Simplética, com apoio inicial de Monteiro §§12.1–12.2. As páginas são do sumário disponibilizado pela Edusp; conferir a correspondência no exemplar, cuja edição não está visível na foto."
+    },
+    {
+      "id": "book-balthazar-mecatronicos-v2",
+      "title": "Sistemas Dinâmicos e Mecatrônicos — vol. 2: Modelagem, análise e controle avançado de sistemas não lineares",
+      "type": "Livro físico",
+      "topic": "Sistemas dinâmicos e controle",
+      "author": "José Manoel Balthazar et al.",
+      "url": "https://storage.blucher.com.br/book/pdf_preview/PDF_sistemasdin2.pdf",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Posse e volume 2 confirmados pela foto. Blucher, 1ª edição, 2024. ISBN 9788521224815. Link: prévia oficial, não livro completo.\nAprofundamento após a base: §§8.2–8.5, mapas entre espaços euclidianos (p. 196), variedades diferenciáveis (p. 198), descrição geométrica de sistemas (p. 205) e derivadas de Lie (p. 212).\nAplicações: cap. 1, vibrações lineares e não lineares (p. 15), §1.7 método de média (p. 36); cap. 4, robustez dinâmica (p. 115), §4.2 espaço de fases (p. 118). Cap. 9, controle ótimo e programação dinâmica (p. 249), e §9.2 HJB (p. 268), ficam como extensão em controle/otimização.\nPáginas impressas do sumário oficial. Não é o ponto de partida para os teoremas fundamentais de EDO ou Análise."
+    },
+    {
+      "id": "book-meza-controle-python",
+      "title": "Sistemas de Controle com Python: Resposta em frequência",
+      "type": "Livro físico",
+      "topic": "Sistemas dinâmicos e controle",
+      "author": "Magno Enrique Mendoza Meza",
+      "url": "https://storage.blucher.com.br/book/pdf_preview/PDF_python.pdf",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Posse confirmada pela foto. Blucher. Link: prévia oficial, não livro completo.\nConsulta aplicada para a revisão: §1.1 modelagem mecânica, §1.2 circuitos elétricos e §1.3 números complexos; §§2.1–2.3 transformada de Laplace; §3.1 função de transferência e §3.10 relação entre respostas no tempo e em frequência. Capítulo 4 fica para aprofundamento em controle.\nPara a Escola de Verão, usar como apoio computacional e de modelagem após a base de EDO. A prévia e o catálogo da editora divergem em ano e paginação; usar os títulos das seções para localizar no exemplar, sem supor páginas idênticas."
+    },
+    {
+      "id": "book-friedrich-starke-maziero-qml",
+      "title": "Introdução ao Aprendizado de Máquina Quântico",
+      "type": "Livro físico",
+      "topic": "Computação quântica e aprendizado de máquina",
+      "author": "Lucas Friedrich; Diego Samuel Starke; Jonas Maziero",
+      "url": "https://lfeditorial.com.br/wp-content/uploads/2026/05/9786555637236.pdf",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Posse confirmada pela foto. LF Editorial, 1ª edição, 2026. ISBN da ficha catalográfica: 9786555637236. Link: prévia oficial, não livro completo.\nComplementar após a Escola de Verão. Para uma revisão quântica breve: §3.1 fundamentos (p. 32), §3.1.1 qubits (p. 32), §3.1.2 portas (p. 34), §3.1.3 medição (p. 38) e §3.1.4 matriz densidade (p. 40).\nDepois: §3.1.5 circuitos (p. 41), §3.1.6 PennyLane (p. 43), §3.2 algoritmos variacionais (p. 49), cap. 4 modelos híbridos (p. 58), cap. 5 recursos quânticos (p. 74) e cap. 6 limitações e comparação (p. 87). Cap. 2 (p. 7) oferece a base de redes clássicas.\nPáginas impressas do sumário oficial. Não substitui a revisão de álgebra linear nem é texto de EDO, Análise ou geometria simplética."
+    },
+    {
+      "id": "guide-summer-2027",
+      "title": "Preparação para a Escola de Verão UFC 2027",
+      "type": "Link",
+      "topic": "Escola de Verão UFC 2027",
+      "author": "Órbita · roteiro de estudo",
+      "url": "https://fobos123deimos.github.io/orbita-fisica/preparacao-verao-2027.html",
+      "answerUrl": "",
+      "status": "Não iniciado",
+      "notes": "Sequência de revisão com os livros do acervo, capítulos verificados e prioridades para EDO e Álgebra Linear Simplética. Inclui opções para Análise, limites das referências e fontes oficiais. Roteiro de orientação; não altera as datas, as horas nem os checklists da trilha."
+    }
+  ]
+}

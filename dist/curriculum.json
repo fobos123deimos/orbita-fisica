@@ -130,7 +130,8 @@
           "materialIds": [
             "R03",
             "B056",
-            "own-04"
+            "own-04",
+            "book-monteiro-dinamicos-4"
           ]
         },
         {
@@ -138,7 +139,8 @@
           "why": "Aplicar as mesmas EDOs ao circuito RLC e à massa–mola, comparando energia e dissipação.",
           "kind": "Aplicação eletromecânica",
           "materialIds": [
-            "newbook2"
+            "newbook2",
+            "book-meza-controle-python"
           ]
         },
         {
@@ -155,13 +157,18 @@
           "kind": "Fundamento e exercícios",
           "materialIds": [
             "EM-R01",
-            "B057"
+            "B057",
+            "book-monteiro-dinamicos-4",
+            "book-wreszinski-mecanica"
           ]
         },
         {
           "taskId": "EM02",
           "why": "Consolidar a formulação variacional com um LC e um pêndulo, antes dos modelos acoplados.",
-          "kind": "Aplicação eletromecânica"
+          "kind": "Aplicação eletromecânica",
+          "materialIds": [
+            "book-wreszinski-mecanica"
+          ]
         }
       ]
     },
@@ -251,7 +258,9 @@
           "why": "Interpretar equilíbrio, estabilidade e Lyapunov nos sistemas simulados.",
           "kind": "Fundamento e exercícios",
           "materialIds": [
-            "EM-R03"
+            "EM-R03",
+            "book-monteiro-dinamicos-4",
+            "book-balthazar-mecatronicos-v2"
           ]
         },
         {
@@ -284,7 +293,8 @@
           "kind": "Fundamento e exercícios",
           "materialIds": [
             "B001",
-            "B009"
+            "B009",
+            "book-balthazar-mecatronicos-v2"
           ]
         },
         {
@@ -473,7 +483,8 @@
           "kind": "Síntese e defesa",
           "materialIds": [
             "lesson-base",
-            "B043"
+            "B043",
+            "book-friedrich-starke-maziero-qml"
           ]
         },
         {

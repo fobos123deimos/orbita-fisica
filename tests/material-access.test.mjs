@@ -7,17 +7,18 @@ import {renderUnifiedTrail,findOriginalMaterial,originalMaterialAction,renderOri
 
 const json=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'.json',import.meta.url),'utf8'));
 const research=json('research'),electromechanics=json('electromechanics'),curriculum=json('curriculum');
-const upgraded=()=>model.applyUnifiedCurriculum(model.applyContentPack(model.applyContentPack(json('seed'),electromechanics).state,research).state,curriculum).state;
+const upgraded=()=>model.applyUnifiedCurriculum(model.applyContentPack(model.applyContentPack(model.applyContentPack(json('seed'),electromechanics).state,research).state,json('books-summer')).state,curriculum).state;
 const app=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 
 // Run the real app with storage and a minimal DOM: interactions remain read-only
 // until the learner explicitly submits a result, and no checklist is reconstructed.
 async function startApp(saved,hash='') {
- const elements=Object.fromEntries(['#app','#modal','#import-file','#toast'].map(key=>[key,{innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;},classList:{add(){},remove(){}}}]));
+ const elements=Object.fromEntries(['#app','#modal','#import-file','#toast'].map(key=>[key,{innerHTML:'',addEventListener(event,handler){if(event==='change')this.onChange=handler;},showModal(){this.open=true;},close(){this.open=false;},classList:{add(){},remove(){}}}]));
  const handlers={},location={hash,origin:'https://fobos123deimos.github.io',pathname:'/orbita-fisica/',search:''};
  let stored=JSON.stringify(saved);
  const env={...model,renderQuizBody,renderQuizFeedback,gradeQuiz,renderUnifiedTrail,findOriginalMaterial,originalMaterialAction,renderOriginalMaterial,
+  FormData:class {constructor(form){this.form=form;} *[Symbol.iterator](){}},
   fetch:async url=>({json:async()=>json(url.replace(/^\.\//,'').split('.')[0])}),
   localStorage:{getItem:()=>stored,setItem:(_key,value)=>{stored=value;}},
   document:{activeElement:null,querySelector:selector=>elements[selector]||null,querySelectorAll:()=>[],getElementById:()=>null,addEventListener:(event,handler)=>{handlers[event]=handler;}},
@@ -73,4 +74,29 @@ test('external material links and explicit trail deep links retain their destina
  assert.equal(originalMaterialAction({...material,url:'https://fobos123deimos.github.io/orbita-fisica/#pesquisa-external'},research),null);
  assert.equal(app.location.hash,'#trilha/task-lesson-base');
  const legacy=await startApp(saved,'#pesquisa');assert.equal(legacy.location.hash,'#trilha');
+});
+
+// Exercise the real boot/import paths, including a legacy browser backup.
+test('new books arrive once in existing browsers and imported backups without changing study records',async()=>{
+ const legacy=model.applyUnifiedCurriculum(model.applyContentPack(model.applyContentPack(json('seed'),electromechanics).state,research).state,curriculum).state;
+ legacy.tasks[0].done=true;legacy.tasks[0].notes='Minha demonstração';legacy.materials[0].notes='Minha edição';legacy.settings.startDate='2027-01-18';legacy.notes='Meu caderno';
+ legacy.sessions.push({id:'summer-session',date:'2026-12-03',topic:'EDO',hours:1,total:2,correct:1,notes:'Estudo real'});
+ const before=structuredClone(legacy),pack=json('books-summer'),app=await startApp(legacy);
+ assert.equal(app.state.materials.length,before.materials.length+6);
+ for(const key of ['tasks','settings','sessions','notes','deadlines'])assert.deepEqual(app.state[key],before[key]);
+ assert.deepEqual(app.state.materials.slice(0,before.materials.length),before.materials);
+ for(const material of pack.materials)assert(app.state.materials.some(item=>item.id===material.id));
+ assert.match(app.library(),/href="\.\/preparacao-verao-2027\.html"/);
+ const again=await startApp(app.stored());assert.deepEqual(again.state,app.state);
+ const deleted=app.stored();deleted.materials=deleted.materials.filter(item=>item.id!=='book-monteiro-dinamicos-4');
+ const afterDeletion=await startApp(deleted);assert(!afterDeletion.state.materials.some(item=>item.id==='book-monteiro-dinamicos-4'));
+ const imported=structuredClone(before);imported.notes='Caderno vindo do backup';
+ const importInput={files:[{size:1000,text:async()=>JSON.stringify(imported)}],value:'backup.json'};
+ assert(app.elements['#import-file'].onChange);
+ await app.elements['#import-file'].onChange({target:importInput});
+ assert.match(app.elements['#modal'].innerHTML,/Revisar importação/);
+ const form={id:'modal-form',dataset:{kind:'import'},[Symbol.iterator]:function*(){}};
+ app.handlers.submit({target:form,preventDefault(){}});
+ for(const material of pack.materials)assert(app.stored().materials.some(item=>item.id===material.id));
+ for(const key of ['tasks','settings','sessions','notes','deadlines'])assert.deepEqual(app.stored()[key],imported[key]);
 });

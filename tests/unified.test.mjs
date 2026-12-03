@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {applyContentPack,applyUnifiedCurriculum,validateState,recommendedOrder,plan} from '../dist/model.js';
 const json=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'.json',import.meta.url),'utf8'));
 const curriculum=json('curriculum'),seed=json('seed');
-const content=state=>applyContentPack(applyContentPack(state,json('electromechanics')).state,json('research')).state;
+const content=state=>applyContentPack(applyContentPack(applyContentPack(state,json('electromechanics')).state,json('research')).state,json('books-summer')).state;
 const upgrade=state=>applyUnifiedCurriculum(content(state),curriculum).state;
 test('one curriculum covers every existing activity once and uses known materials',()=>{
  const state=content(seed),ids=curriculum.phases.flatMap(p=>p.steps.map(s=>s.taskId));

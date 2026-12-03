@@ -34,6 +34,12 @@ O acervo de pesquisa inclui:
 
 A proposta de referência é **Negatividade de Wigner sob perdas com controle de erro numérico**. A seleção usa a proposta atual, a biblioteca cadastrada e referências pertinentes recuperadas das conversas e do projeto Fast Wave. É uma curadoria dirigida, não uma busca exaustiva de todo o histórico.
 
+## Livros novos e Escola de Verão 2027
+
+Os cinco livros confirmados por fotos em 03/12/2026 estão na Biblioteca e como apoio nas atividades pertinentes da trilha: *Sistemas Dinâmicos* (Monteiro, 4ª ed.), *Mecânica Clássica Moderna* (Wreszinski), *Sistemas Dinâmicos e Mecatrônicos* (vol. 2), *Sistemas de Controle com Python: Resposta em frequência* (Meza) e *Introdução ao Aprendizado de Máquina Quântico* (Friedrich, Starke e Maziero). As fichas têm prioridades de leitura e links para os sumários oficiais; os limites de confirmação de edição/paginação estão explícitos.
+
+[Abrir a preparação para a Escola de Verão UFC 2027](https://fobos123deimos.github.io/orbita-fisica/preparacao-verao-2027.html). O guia também está acessível pela Biblioteca. As leituras complementam a sequência existente, sem acrescentar horas, tarefas, prazos ou conclusões. O pacote `books-summer-20261203` chega a novos acessos e backups antigos, preservando alterações pessoais e exclusões posteriores.
+
 ## Guia rápido
 
 1. **Começar quando decidir:** na Visão geral, use **Quero começar** e defina a data-base. O plano permanece em stand-by até essa ativação; nenhuma atividade é concluída automaticamente. O início padrão é janeiro de 2027.
@@ -93,6 +99,8 @@ Para migrar do endereço anterior, exporte o backup no Órbita atual e importe n
 - `dist/curriculum.json`: sequência única, conexões entre atividades e janelas de estudo.
 - `dist/trail-view.js` e `dist/trail.css`: apresentação integrada das atividades e materiais.
 - `dist/seed.json`: acervo e atividades iniciais.
+- `dist/books-summer.json`: cinco novas aquisições, orientações de leitura e acesso ao guia da Escola de Verão.
+- `dist/preparacao-verao-2027.html`: preparação com prioridades, capítulos e fontes.
 - `dist/electromechanics.json`: conteúdo, projetos e referências eletromecânicas usados na trilha.
 - `dist/research.json`: leituras, cursos, cadernos, questionários e laboratórios usados na trilha.
 - `dist/research-view.js`: correção e feedback dos questionários.
